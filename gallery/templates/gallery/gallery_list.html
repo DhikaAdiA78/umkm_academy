@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Etalase Produk UMKM Binaan</h2>
+    <p class="text-muted">Dukung produk lokal unggulan karya pelaku usaha UMKM Academy.</p>
+</div>
+
+<!-- Filter Kategori -->
+<div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+    <a href="{% url 'gallery_list' %}" class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline-primary{% endif %}">Semua Produk</a>
+    <a href="?category=kuliner" class="btn btn-sm {% if selected_category == 'kuliner' %}btn-primary{% else %}btn-outline-primary{% endif %}">Kuliner & Minuman</a>
+    <a href="?category=fashion" class="btn btn-sm {% if selected_category == 'fashion' %}btn-primary{% else %}btn-outline-primary{% endif %}">Fashion & Batik</a>
+    <a href="?category=kerajinan" class="btn btn-sm {% if selected_category == 'kerajinan' %}btn-primary{% else %}btn-outline-primary{% endif %}">Kerajinan Tangan</a>
+    <a href="?category=jasa" class="btn btn-sm {% if selected_category == 'jasa' %}btn-primary{% else %}btn-outline-primary{% endif %}">Jasa & Kreatif</a>
+</div>
+
+<!-- Grid Produk -->
+<div class="row g-4 mb-5">
+    {% for product in products %}
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 210px; object-fit: cover;">
+            <div class="card-body d-flex flex-column">
+                <span class="badge bg-success-subtle text-success align-self-start mb-2">{{ product.get_category_display }}</span>
+                <h5 class="card-title fw-bold mb-1">{{ product.name }}</h5>
+                <p class="text-muted small mb-2">Oleh: {{ product.umkm_name }}</p>
+                <p class="fw-bold text-primary fs-6 mb-3">Rp {{ product.price }}</p>
+                <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-primary btn-sm mt-auto">Lihat Detail Produk</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">Belum ada produk UMKM yang ditampilkan pada kategori ini.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
