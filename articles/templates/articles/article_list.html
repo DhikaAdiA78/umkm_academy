@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Katalog Materi Edukasi UMKM</h2>
+    <p class="text-muted">Tingkatkan keterampilan bisnis Anda melalui berbagai modul pembelajaran pilihan.</p>
+</div>
+
+<!-- Form Pencarian & Filter Kategori -->
+<form method="GET" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Cari judul atau topik materi (contoh: pembukuan, foto produk)...">
+    </div>
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+            <option value="">Semua Kategori</option>
+            <option value="pemasaran" {% if selected_category == 'pemasaran' %}selected{% endif %}>Pemasaran Digital</option>
+            <option value="keuangan" {% if selected_category == 'keuangan' %}selected{% endif %}>Keuangan & Pembukuan</option>
+            <option value="branding" {% if selected_category == 'branding' %}selected{% endif %}>Branding & Kemasan</option>
+            <option value="operasional" {% if selected_category == 'operasional' %}selected{% endif %}>Manajemen Usaha</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Cari Materi</button>
+    </div>
+</form>
+
+<!-- Daftar Kartu Materi -->
+<div class="row g-4 mb-5">
+    {% for article in articles %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            {% if article.thumbnail %}
+            <img src="{{ article.thumbnail.url }}" class="card-img-top" alt="{{ article.title }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="bg-light text-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span>Materi UMKM</span>
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary">{{ article.get_category_display }}</span>
+                    <small class="text-muted">{{ article.created_at|date:"d M Y" }}</small>
+                </div>
+                <h5 class="card-title fw-bold">{{ article.title }}</h5>
+                <p class="card-text text-muted small flex-grow-1">{{ article.summary|truncatewords:22 }}</p>
+                <a href="{% url 'article_detail' article.pk %}" class="btn btn-outline-primary btn-sm mt-3">Pelajari Selengkapnya</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">Materi tidak ditemukan. Coba kata kunci atau kategori lain.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
