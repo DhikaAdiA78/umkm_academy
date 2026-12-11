@@ -1,0 +1,72 @@
+[
+{
+  "model": "gallery.product",
+  "pk": 1,
+  "fields": {
+    "name": "Risol Mayo",
+    "umkm_name": "Ridho Risol",
+    "category": "kuliner",
+    "price": 5000,
+    "description": "Risol Mayo Dengan Risol original jepang Yang lumer di mulut dan menggelitik di perut\r\nharga yang murah dapat risol isi telur mayo bombai",
+    "image": "gallery/risoles-sayur-lsbc31isfTG3J.jpg",
+    "whatsapp": "083843521621",
+    "created_at": "2026-12-11T10:07:55Z"
+  }
+},
+{
+  "model": "gallery.product",
+  "pk": 2,
+  "fields": {
+    "name": "PISCOK",
+    "umkm_name": "Ridho Risol",
+    "category": "kuliner",
+    "price": 5000,
+    "description": "Piscok Dengan Pisang raja yang besar dengan lelehan coklat dubai original yang meleleh di mulut membuat mulus terasa meledak dengan coklat didalam nya",
+    "image": "gallery/a4f73343fa2010b1368dfe6d80357449.jpg",
+    "whatsapp": "083843521621",
+    "created_at": "2026-12-11T10:10:27Z"
+  }
+},
+{
+  "model": "gallery.product",
+  "pk": 3,
+  "fields": {
+    "name": "DONAT",
+    "umkm_name": "Ridho Risol",
+    "category": "kuliner",
+    "price": 5000,
+    "description": "Donat dengan lubang kecil karena dilobangi dengan pipa BATANGAN milik penjual dengan aneka rasa yang menggoda",
+    "image": "gallery/images.jpg",
+    "whatsapp": "083843521621",
+    "created_at": "2026-12-11T10:12:22Z"
+  }
+},
+{
+  "model": "gallery.product",
+  "pk": 4,
+  "fields": {
+    "name": "CELANA KOLOR",
+    "umkm_name": "Rani Fashion",
+    "category": "fashion",
+    "price": 100000,
+    "description": "celana kolor jaman majapahit",
+    "image": "gallery/b9f2d12cff9d4d10a40cf6bca26d73f0tplv-aphluv4xwc-resize-jpeg_700_0.jpeg",
+    "whatsapp": "083843521621",
+    "created_at": "2026-12-11T10:18:48Z"
+  }
+},
+{
+  "model": "gallery.product",
+  "pk": 5,
+  "fields": {
+    "name": "JASA BONGKAR",
+    "umkm_name": "Agung Jasa",
+    "category": "jasa",
+    "price": 200000,
+    "description": "SIAPPP JASA BONGKAR MUAT SEGALA MUATAN!!!!",
+    "image": "gallery/b3s3xzjhk7yskcyvlkwr.jpg",
+    "whatsapp": "083843521621",
+    "created_at": "2026-12-11T11:02:42Z"
+  }
+}
+]
