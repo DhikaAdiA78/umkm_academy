@@ -1,9 +1,8 @@
 from django.urls import path
-from django.shortcuts import render
-
-def home(request):
-    return render(request, 'base.html')
+from . import views
 
 urlpatterns = [
-    path('', home, name='home'),
+    path('', views.home, name='home'),
+    path('materi/', views.article_list, name='article_list'),
+    path('materi/<int:pk>/', views.article_detail, name='article_detail'),
 ]
