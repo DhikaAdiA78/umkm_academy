@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Profil UMKM — UMKM Academy{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row g-4">
+    <!-- Kartu Ringkasan Profil Usaha -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 rounded-4 text-center p-4">
+        {% if profile.logo_usaha %}
+          <img src="{{ profile.logo_usaha.url }}" alt="Logo Usaha" class="rounded-circle mx-auto mb-3 object-fit-cover" style="width: 120px; height: 120px;">
+        {% else %}
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3 fw-bold fs-2" style="width: 120px; height: 120px;">
+            {{ user.username|slice:":1"|upper }}
+          </div>
+        {% endif %}
+                <h4 class="fw-bold mb-1">{{ profile.nama_usaha|default:"Nama Usaha Belum Diisi" }}</h4>
+        <span class="badge bg-info text-dark mb-2">{{ profile.get_kategori_usaha_display }}</span>
+        <p class="text-muted small mb-2">Pemilik: <strong>{{ user.first_name|default:user.username }}</strong></p>
+        <p class="text-muted small mb-3">WhatsApp: {{ profile.nomor_wa|default:"-" }}</p>
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">Keluar (Logout)</a>
+      </div>
+    </div>
+
+    <!-- Form Pembaruan Profil Usaha -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 p-4">
+        <h4 class="fw-bold mb-3">Pengaturan Profil Usaha UMKM</h4>
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="row">
+            {% for field in u_form %}
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+              </div>
+            {% endfor %}
+            {% for field in p_form %}
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+              </div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">Simpan Perubahan Profil</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('gallery/', include('gallery.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:
