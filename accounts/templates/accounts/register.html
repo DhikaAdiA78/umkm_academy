@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Daftar Akun UMKM — UMKM Academy{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4 p-md-5">
+          <h3 class="fw-bold text-center mb-2">Registrasi Pelaku UMKM</h3>
+          <p class="text-muted text-center mb-4">Bergabung untuk mengakses materi bisnis dan mengelola profil usaha Anda.</p>
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                  <div class="form-text small">{{ field.help_text|safe }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2">Daftar Sekarang</button>
+          </form>
+
+          <hr class="my-4">
+          <p class="text-center mb-0">Sudah punya akun? <a href="{% url 'login' %}" class="fw-semibold">Masuk di sini</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
