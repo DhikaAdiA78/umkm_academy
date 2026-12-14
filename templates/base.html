@@ -8,9 +8,40 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">UMKM Academy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Beranda & Artikel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/gallery/">Galeri Produk</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-light btn-sm fw-semibold text-primary" href="{% url 'dashboard' %}">
+                                Dashboard ({{ user.username }})
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-danger btn-sm fw-semibold" href="{% url 'logout' %}">Keluar</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-outline-light btn-sm fw-semibold" href="{% url 'login' %}">Masuk</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-warning btn-sm fw-semibold text-dark" href="{% url 'register' %}">Daftar UMKM</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
         </div>
     </nav>
 
