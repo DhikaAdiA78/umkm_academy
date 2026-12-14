@@ -2,57 +2,107 @@
 {% block title %}Dashboard Profil UMKM — UMKM Academy{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-  {% if messages %}
-    {% for message in messages %}
-      <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    {% endfor %}
-  {% endif %}
-
+<div class="container py-4">
   <div class="row g-4">
     <!-- Kartu Ringkasan Profil Usaha -->
     <div class="col-lg-4">
       <div class="card shadow-sm border-0 rounded-4 text-center p-4">
         {% if profile.logo_usaha %}
-          <img src="{{ profile.logo_usaha.url }}" alt="Logo Usaha" class="rounded-circle mx-auto mb-3 object-fit-cover" style="width: 120px; height: 120px;">
+          <img src="{{ profile.logo_usaha.url }}" alt="Logo Usaha" class="rounded-circle mx-auto mb-3 object-fit-cover border" style="width: 120px; height: 120px;">
         {% else %}
           <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3 fw-bold fs-2" style="width: 120px; height: 120px;">
             {{ user.username|slice:":1"|upper }}
           </div>
         {% endif %}
-                <h4 class="fw-bold mb-1">{{ profile.nama_usaha|default:"Nama Usaha Belum Diisi" }}</h4>
-        <span class="badge bg-info text-dark mb-2">{{ profile.get_kategori_usaha_display }}</span>
-        <p class="text-muted small mb-2">Pemilik: <strong>{{ user.first_name|default:user.username }}</strong></p>
-        <p class="text-muted small mb-3">WhatsApp: {{ profile.nomor_wa|default:"-" }}</p>
+
+        <h4 class="fw-bold mb-1">{{ profile.nama_usaha|default:"Nama Usaha Belum Diisi" }}</h4>
+        {% if profile.kategori_usaha %}
+          <span class="badge bg-info text-dark mb-2 mx-auto">{{ profile.kategori_usaha }}</span>
+        {% endif %}
+        <p class="text-muted small mb-1">Pemilik: <strong>{{ user.first_name|default:user.username }}</strong></p>
+        <p class="text-muted small mb-2">WhatsApp: {{ profile.nomor_wa|default:"-" }}</p>
+        {% if profile.alamat_usaha %}
+          <p class="text-muted small mb-2">Alamat: {{ profile.alamat_usaha }}</p>
+        {% endif %}
+        {% if profile.deskripsi_singkat %}
+          <p class="small bg-light p-2 rounded text-secondary mb-3">{{ profile.deskripsi_singkat }}</p>
+        {% endif %}
+
         <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">Keluar (Logout)</a>
       </div>
     </div>
 
-    <!-- Form Pembaruan Profil Usaha -->
+    <!-- Kolom Kanan: Edit Profil & Upload Produk ke Etalase -->
     <div class="col-lg-8">
-      <div class="card shadow-sm border-0 rounded-4 p-4">
+      <!-- Form Pembaruan Profil Usaha -->
+      <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
         <h4 class="fw-bold mb-3">Pengaturan Profil Usaha UMKM</h4>
         <form method="POST" enctype="multipart/form-data">
           {% csrf_token %}
           <div class="row">
-            {% for field in u_form %}
+            {% for field in user_form %}
               <div class="col-md-6 mb-3">
                 <label class="form-label fw-semibold">{{ field.label }}</label>
                 {{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
               </div>
             {% endfor %}
-            {% for field in p_form %}
+            {% for field in profile_form %}
               <div class="col-md-6 mb-3">
                 <label class="form-label fw-semibold">{{ field.label }}</label>
                 {{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
               </div>
             {% endfor %}
           </div>
-          <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">Simpan Perubahan Profil</button>
+          <button type="submit" name="update_profile" class="btn btn-primary px-4 py-2 fw-semibold">
+            Simpan Perubahan Profil
+          </button>
         </form>
+      </div>
+
+      <!-- Form Upload Produk ke Etalase Galeri -->
+      <div class="card shadow-sm border-0 rounded-4 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0">Upload Produk ke Etalase Galeri</h4>
+          <a href="/gallery/" class="btn btn-outline-primary btn-sm">Lihat Etalase &rarr;</a>
+        </div>
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="row">
+            {% for field in product_form %}
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <button type="submit" name="add_product" class="btn btn-success px-4 py-2 fw-semibold">
+            + Tayangkan ke Galeri Produk
+          </button>
+        </form>
+
+        {% if my_products %}
+          <hr class="my-4">
+          <h6 class="fw-bold mb-3">Produk Anda di Etalase ({{ my_products.count }}):</h6>
+          <div class="row g-3">
+            {% for item in my_products %}
+              <div class="col-md-6">
+                <div class="border rounded-3 p-2 d-flex align-items-center gap-3">
+                  {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="rounded object-fit-cover" style="width: 60px; height: 60px;">
+                  {% endif %}
+                  <div>
+                    <div class="fw-bold small">{{ item.name }}</div>
+                    <div class="text-success small fw-semibold">Rp {{ item.price }}</div>
+                    <span class="badge bg-secondary" style="font-size: 0.7rem;">{{ item.get_category_display }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>
